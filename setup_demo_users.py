@@ -1,17 +1,21 @@
 """
 setup_demo_users.py
 
-Creates a small set of demo users in BOTH stores (weak and strong), using
-a mix of common/weak passwords (pulled from data/common_passwords.txt --
-the same list the attack scripts use as their dictionary) and one
-genuinely strong, random password. This mirrors a realistic user base:
-most people reuse common passwords, a few don't.
+Creates a larger, more realistic demo "leak": ~30 users in BOTH stores
+(weak and strong). Passwords are assigned with a Zipf-like skew toward the
+top of the wordlist -- a small number of common passwords get reused by
+many accounts, exactly like a real breach -- plus a handful of users with
+genuinely strong, random passwords that resist the dictionary entirely.
 
 Run this once before trying the attack scripts:
     python setup_demo_users.py
+
+(Re-running regenerates everything with the same seeded randomness, so
+results are reproducible across runs/demos.)
 """
 
 import os
+import random
 import secrets
 import string
 
@@ -20,16 +24,19 @@ import weak_store
 
 WORDLIST_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "common_passwords.txt")
 
-# username -> password. Three users share the password "password" on purpose,
-# to demonstrate the "no salt -> one precomputed hash catches everyone who
-# reused it" point against the weak store.
-DEMO_USERS = {
-    "alice": "password",
-    "bob": "password",
-    "carol": "password",
-    "dave": "sunshine",
-    "erin": "dragon",
-}
+FIRST_NAMES = [
+    "alice", "bob", "carol", "dave", "erin", "frank", "grace", "heidi", "ivan", "judy",
+    "mallory", "niaj", "olivia", "peggy", "quentin", "rupert", "sybil", "trent", "uma", "victor",
+    "wendy", "xavier", "yvonne", "zara", "oscar", "paul", "nina", "liam", "mia", "noah",
+]
+
+NUM_STRONG_PASSWORD_USERS = 4  # these should never get cracked by the wordlist
+RANDOM_SEED = 42  # fixed so demo output is reproducible across runs
+
+
+def load_wordlist():
+    with open(WORDLIST_PATH) as f:
+        return [line.strip() for line in f if line.strip()]
 
 
 def random_strong_password(length=20):
@@ -37,25 +44,53 @@ def random_strong_password(length=20):
     return "".join(secrets.choice(alphabet) for _ in range(length))
 
 
+def assign_passwords(usernames, wordlist, rng):
+    """Zipf-like weighting: earlier (more 'common') wordlist entries are
+    picked far more often, so a handful of passwords end up reused across
+    many accounts -- the realistic pattern an actual leak shows."""
+    weights = [1.0 / (i + 1) for i in range(len(wordlist))]
+    strong_users = set(rng.sample(usernames, NUM_STRONG_PASSWORD_USERS))
+
+    assignments = {}
+    for username in usernames:
+        if username in strong_users:
+            assignments[username] = random_strong_password()
+        else:
+            assignments[username] = rng.choices(wordlist, weights=weights, k=1)[0]
+    return assignments, strong_users
+
+
 def main():
-    for username, pw in DEMO_USERS.items():
+    rng = random.Random(RANDOM_SEED)
+    wordlist = load_wordlist()
+    assignments, strong_users = assign_passwords(FIRST_NAMES, wordlist, rng)
+
+    # Reset both stores so re-running this script gives a clean, reproducible leak.
+    for path in (weak_store.DB_PATH, strong_store.DB_PATH):
+        if os.path.exists(path):
+            os.remove(path)
+
+    password_counts = {}
+    for username, pw in assignments.items():
         weak_store.register_user(username, pw)
         strong_store.register_user(username, pw)
-        print(f"  {username:8s} -> '{pw}'  (common/weak password, on purpose)")
+        password_counts[pw] = password_counts.get(pw, 0) + 1
 
-    # One user with a genuinely strong, random password -- included to show
-    # this resists cracking in BOTH stores. The point of salt+PBKDF2 isn't to
-    # save a bad password, it's to make an attacker pay dearly for every
-    # single guess against every single account, instead of getting the
-    # weak passwords "for free" via a precomputed table.
-    strong_pw = random_strong_password()
-    weak_store.register_user("frank", strong_pw)
-    strong_store.register_user("frank", strong_pw)
-    print(f"  {'frank':8s} -> '{strong_pw}'  (strong random password, won't be cracked by the wordlist)")
+    print(f"Registered {len(assignments)} users in both stores.\n")
 
-    print(f"\nDone. Wrote {weak_store.DB_PATH}")
-    print(f"      and {strong_store.DB_PATH}")
-    print(f"\nWordlist used by the attack scripts: {WORDLIST_PATH}")
+    # Show the reuse pattern -- this is the headline point of a bigger dataset.
+    shared = {pw: count for pw, count in password_counts.items() if count > 1}
+    if shared:
+        print("Passwords reused across multiple accounts (identical hash in the weak store):")
+        for pw, count in sorted(shared.items(), key=lambda kv: -kv[1]):
+            users_with_pw = [u for u, p in assignments.items() if p == pw]
+            print(f"  '{pw}' used by {count} accounts: {', '.join(users_with_pw)}")
+    print(f"\n{len(strong_users)} accounts given a strong random password (won't be cracked): "
+          f"{', '.join(sorted(strong_users))}")
+
+    print(f"\nWrote {weak_store.DB_PATH}")
+    print(f"      {strong_store.DB_PATH}")
+    print(f"Wordlist used by the attack scripts: {WORDLIST_PATH} ({len(wordlist)} entries)")
 
 
 if __name__ == "__main__":
