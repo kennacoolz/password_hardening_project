@@ -1,0 +1,32 @@
+{
+  "alice": {
+    "salt_hex": "ebbfae919956ece2ef16d4ede8e1e758",
+    "hash_hex": "43782576c722152d879336f1b1c18e47404c43d40d14f423c2ad8137b0288888",
+    "iterations": 200000
+  },
+  "bob": {
+    "salt_hex": "7f0e792d42bd1733fedadb7a699b8538",
+    "hash_hex": "0e8fcdd1dc2026f2a8a12a5fe469d2c6e26c7cc3370ee141dfaf093e746639f6",
+    "iterations": 200000
+  },
+  "carol": {
+    "salt_hex": "7419422bf84b8095dd4e043b99ecbe5e",
+    "hash_hex": "c456f355f6cc6a271ebae92eacf38d81c718a7c4eb6a72e0dfe0cc55b69d7c10",
+    "iterations": 200000
+  },
+  "dave": {
+    "salt_hex": "de79ffe83fbb54a66c4df913a7fa42ae",
+    "hash_hex": "786fee06630fee8c1573157f81d25fc83be530a825c87ade12ab0e2ca8a45720",
+    "iterations": 200000
+  },
+  "erin": {
+    "salt_hex": "38e7df19e4bfa05a75ec02d3cc450a12",
+    "hash_hex": "307a4986b35749aa4b3cb7bc163e2f09f3523dae82005affc91e9815797d13be",
+    "iterations": 200000
+  },
+  "frank": {
+    "salt_hex": "aecebc42a7aa87d4fed84c2ee2d49d7a",
+    "hash_hex": "3292ac6b50dc9a34d87cd7eae25c4010423efc3ae7ab0a774c627ccc04c21a98",
+    "iterations": 200000
+  }
+}
