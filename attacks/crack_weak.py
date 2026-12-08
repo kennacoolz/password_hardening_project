@@ -54,13 +54,8 @@ def main():
             print(f"  not found {username:8s} (not in wordlist)")
 
     print(f"\nCracked {len(cracked)}/{len(db)} accounts.")
-    print(f"Precompute time (hash the whole wordlist once): {precompute_time*1000:.2f} ms")
-    print(f"Lookup time (check it against every leaked hash): {lookup_time*1000:.4f} ms")
-    print(
-        "\nNote the lookup time: once the table is built, cracking EVERY account "
-        "in the leak costs almost nothing extra, no matter how many accounts "
-        "there are -- that's the direct consequence of having no per-user salt."
-    )
+    print(f"Precompute time: {precompute_time*1000:.2f} ms")
+    print(f"Lookup time: {lookup_time*1000:.4f} ms")
 
 
 if __name__ == "__main__":

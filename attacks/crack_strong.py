@@ -36,7 +36,7 @@ def main():
     print(f"Loaded {len(db)} leaked user record(s) from {strong_store.DB_PATH}")
     print(f"Loaded {len(wordlist)} candidate passwords from {WORDLIST_PATH}")
     print(f"PBKDF2 iterations per guess: {strong_store.ITERATIONS}\n")
-    print("Cracking (this redoes the full PBKDF2 computation per guess, per user)...\n")
+    print("Cracking...\n")
 
     cracked = {}
     start = time.perf_counter()
@@ -67,11 +67,6 @@ def main():
     print(f"Total guesses attempted: {guesses_tried}")
     print(f"Total cracking time: {total_time:.2f} s")
     print(f"Average time per guess: {(total_time/guesses_tried)*1000:.2f} ms")
-    print(
-        "\nCompare this per-guess time against crack_weak.py's lookup time -- "
-        "that difference, multiplied across every account and every possible "
-        "password, is the real-world value of salting + a slow KDF."
-    )
 
 
 if __name__ == "__main__":

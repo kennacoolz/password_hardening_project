@@ -1,32 +1,152 @@
 {
   "alice": {
-    "salt_hex": "96e855f3ac1183a6aab9973740c09367",
-    "hash_hex": "be92949b2a87faf0dcfbf81918be70fc95152d947b58f9d7367ace7c223302a1",
+    "salt_hex": "4dd9b039a7a521b2ce76a1f993949b0a",
+    "hash_hex": "7ba15b6e52a8af6458e910d5864604faf1f8f43cff09157849b9753647f1d5c3",
     "iterations": 200000
   },
   "bob": {
-    "salt_hex": "f1ec87989db94446190b5453fbefc182",
-    "hash_hex": "41b69d7a3abd5787c66f2bc46117ee769dd6d5a6207bdd0f2512fcaff6ea550f",
+    "salt_hex": "966c78c5e343ceb351d35c4e98ead8c1",
+    "hash_hex": "5715d09ac66f3bf35d62a15668d341dc3f7a3f8808f09d3b3f7dbde0b93c6927",
     "iterations": 200000
   },
   "carol": {
-    "salt_hex": "5f52b1f9df0fb6e9179c73a50386724d",
-    "hash_hex": "38155d42c2c721b23232fb1591cd174774ebade2cb0124baea977c5d218171f9",
+    "salt_hex": "02a9bf7a014a076a1b4c2f5cce5ff14a",
+    "hash_hex": "77fe25c975ffe39798576f7c698afcb7856183630e8eaa6b05d3b0b7c8ecc0a0",
     "iterations": 200000
   },
   "dave": {
-    "salt_hex": "48cc1a38259d5ca71d83e3f6859d3806",
-    "hash_hex": "f4ae49abb83b429e5493d872f21082b10ff9ea72e8e509c4b048af12b93eebb6",
+    "salt_hex": "b348d5e28302b0e5822a4d0c9bd720d7",
+    "hash_hex": "bb8479c1c983b94f112e0b4023d37ab2c74160abe8809466fb2fff235f58e0e7",
     "iterations": 200000
   },
   "erin": {
-    "salt_hex": "2e32f5e2f704df14f6ab37e5883a1ccc",
-    "hash_hex": "275eec3de76cee2cf9b687b4f6b675731eaa96071863a343c904b96cab85dc0d",
+    "salt_hex": "af4b3ae325badc692b756e1a0a44cb76",
+    "hash_hex": "f6a019400ba7d7abcf260dc753c6c21e570f3b63e12d6e7a97794b0a79b69b0f",
     "iterations": 200000
   },
   "frank": {
-    "salt_hex": "4715b14b97576933d6e94e03723781da",
-    "hash_hex": "a6a9394f69c12589e2462483d949439218519ce2f4507f3884d3d69423e07123",
+    "salt_hex": "bab03be839240e1b1821b637f38c6fd6",
+    "hash_hex": "b8442acafaa01ac663715a471c22e7ff1be90e174b33bb86827654579e0f9518",
+    "iterations": 200000
+  },
+  "grace": {
+    "salt_hex": "448a7000ce262f63501f30fe54a83382",
+    "hash_hex": "8a375bc1cd0da12dd826d7b977e99da33fe890fb182c0d923889293be2f7d6c3",
+    "iterations": 200000
+  },
+  "heidi": {
+    "salt_hex": "311ce5f121e90bf5de88e9184fd41009",
+    "hash_hex": "81707a54e6b83479495d863f05c2fd198b708526ce851c6d5d72d3fb4ff6ec81",
+    "iterations": 200000
+  },
+  "ivan": {
+    "salt_hex": "1765e493e3448ce255f83ef4b46d64dc",
+    "hash_hex": "5f504354b10e27717bbfa73debe38cbb6c6425ad3b07a10c006451eeb2d49340",
+    "iterations": 200000
+  },
+  "judy": {
+    "salt_hex": "a45e397f7c0558e226c21a9cbe07e1fa",
+    "hash_hex": "8b5dc190c22b3105c1a98941af7b058f95a433c746251a7be3658202ac5a2b00",
+    "iterations": 200000
+  },
+  "mallory": {
+    "salt_hex": "e9511c9d7c508b54bfb8a6cd6f667bca",
+    "hash_hex": "3b0ed52be70a35ef73a7a165380786c79bee1a1113582caae3f23b3ac2fc73f2",
+    "iterations": 200000
+  },
+  "niaj": {
+    "salt_hex": "6cf0dead902b31cfb7b6557459f2f0d6",
+    "hash_hex": "3cac1ce918fc2b24522195eb268c34ed9660f4958bb2202dd3a3a81b6b1d35ac",
+    "iterations": 200000
+  },
+  "olivia": {
+    "salt_hex": "fb8706e8c1d3931594ade4551c88495e",
+    "hash_hex": "6066420b0e057520eb428b2a52618d912b6b554361ef405e9470181a7770ebfe",
+    "iterations": 200000
+  },
+  "peggy": {
+    "salt_hex": "59fc0c59be0526183924ae355664e210",
+    "hash_hex": "514e4b29c1fa0b94db83504686009f335f6b139a2ba9c3e09fd10f278b33a576",
+    "iterations": 200000
+  },
+  "quentin": {
+    "salt_hex": "5ef8aa959f6017cca40a4233e638ed31",
+    "hash_hex": "651341795964550c3156edd03c02d0fc086b525b6f633abd05f90bafa5cb4ff8",
+    "iterations": 200000
+  },
+  "rupert": {
+    "salt_hex": "4c3cba1842abb69051cd523e1d11bb27",
+    "hash_hex": "10fae761a33e67a92647bc6fc59b03375f8b6b1c9acb9dd7f43caa36d52623e7",
+    "iterations": 200000
+  },
+  "sybil": {
+    "salt_hex": "82d7a3548dfe107f1ffe4b8456a47c1a",
+    "hash_hex": "cba8f8e7ba420e89f6b7852360d930a7aeb783f8c768ae2adb89571c0ad51019",
+    "iterations": 200000
+  },
+  "trent": {
+    "salt_hex": "c42d91670edc0cfda4b2ec45ba7ac30d",
+    "hash_hex": "a6aaa3da80a3111b5d4745ccb4ebf19d4bf05b0f1960cb8e961858aa15b7d90f",
+    "iterations": 200000
+  },
+  "uma": {
+    "salt_hex": "25e72616a810d1b201fe07e7a766beed",
+    "hash_hex": "5f3353e76f0ff886450e49f9ae44c446106954e772c9d72dbddef2006490c037",
+    "iterations": 200000
+  },
+  "victor": {
+    "salt_hex": "1593e074bc903787d8e666f3b605e88b",
+    "hash_hex": "9489a74820fd2f865dd00fea561d5c8f0e79deb5a16b1276af07f81e6298700d",
+    "iterations": 200000
+  },
+  "wendy": {
+    "salt_hex": "57c1bb96e9a2f39dbfa89a64af1d26cf",
+    "hash_hex": "2b599e24ea31ab6476b769e86a658a8afa7eddd733436690b8ce84b6212b8a1e",
+    "iterations": 200000
+  },
+  "xavier": {
+    "salt_hex": "5624f733bcfd50537320ab4139c7c7b3",
+    "hash_hex": "175adade628c9348b167851623e0dd0acd159b31c7bb416217297bcdecaa60dd",
+    "iterations": 200000
+  },
+  "yvonne": {
+    "salt_hex": "46a57e53936045043edd0702c6e2c9c9",
+    "hash_hex": "65b5e7fa3b12ade21567d50b3e98fe7ba0d1fd9c318b2f428faa9205efc98ccc",
+    "iterations": 200000
+  },
+  "zara": {
+    "salt_hex": "d2582b3e38de552337583f7994fad1bd",
+    "hash_hex": "1d30010aaacccc3c88d0d83db400d9faf895dc3c2744bfaf1165cd0d5532411e",
+    "iterations": 200000
+  },
+  "oscar": {
+    "salt_hex": "1b6409c9e81a9d3afc6af2f2ce643ff2",
+    "hash_hex": "f15036540c7582d638c0827470a183860e2082047232cc8c0a58d49a76c5f0ff",
+    "iterations": 200000
+  },
+  "paul": {
+    "salt_hex": "cb7e7133ef5fc4341353191796d93e5c",
+    "hash_hex": "25e1617c39d7c26ceea7dbcbbf7b4bef7b3e555f5ae4fb6a11f43a16a391a072",
+    "iterations": 200000
+  },
+  "nina": {
+    "salt_hex": "b776c9dfc31322f673c4764a6cf1d9d1",
+    "hash_hex": "313ffe407a76f420e9bb129580863566aa821a7cbdc85a3db27bcf7f7ff10807",
+    "iterations": 200000
+  },
+  "liam": {
+    "salt_hex": "d7a0352c0c1e8cd93d7f55185aad05c2",
+    "hash_hex": "3ab9a75728298709d098b10d292f269cfc8c083f23435335e0a21bb40edc873a",
+    "iterations": 200000
+  },
+  "mia": {
+    "salt_hex": "d7245fe6461389dd641ae0a5c49b6b75",
+    "hash_hex": "33fb3c6aac926f87614f999ea31c89a4b3ceb16216d4a725ddd84360d5f9d66b",
+    "iterations": 200000
+  },
+  "noah": {
+    "salt_hex": "0d9550b6bff1e70f2335b956aa10b8e8",
+    "hash_hex": "76be3e466641d39e1bf51b21256e18b3a0173894477f111c9cdfaa9c22032aa3",
     "iterations": 200000
   }
 }

@@ -1,17 +1,9 @@
 """
 setup_demo_users.py
 
-Creates a larger, more realistic demo "leak": ~30 users in BOTH stores
-(weak and strong). Passwords are assigned with a Zipf-like skew toward the
-top of the wordlist -- a small number of common passwords get reused by
-many accounts, exactly like a real breach -- plus a handful of users with
-genuinely strong, random passwords that resist the dictionary entirely.
-
 Run this once before trying the attack scripts:
     python setup_demo_users.py
 
-(Re-running regenerates everything with the same seeded randomness, so
-results are reproducible across runs/demos.)
 """
 
 import os

@@ -72,12 +72,6 @@ def main():
         print(f"\nThe strong store took about {ratio:,.0f}x longer to crack the same "
               f"wordlist against the same accounts.")
 
-    print(
-        "\nWhy: the weak store lets the attacker hash the wordlist ONCE and reuse "
-        "that table for every account (no salt). The strong store forces a full, "
-        "slow PBKDF2 computation for every single guess against every single "
-        "account individually (unique salt + 200,000 iterations each)."
-    )
 
 
 if __name__ == "__main__":
