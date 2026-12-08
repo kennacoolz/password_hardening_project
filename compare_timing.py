@@ -59,7 +59,7 @@ def main():
     print("Cracking weak (unsalted MD5) store...")
     weak_time, weak_cracked, weak_total = time_weak_attack(wordlist)
 
-    print("Cracking strong (salted PBKDF2) store... (this takes longer, on purpose)")
+    print("Cracking strong (salted PBKDF2) store... ")
     strong_time, strong_cracked, strong_total, guesses = time_strong_attack(wordlist)
 
     print("\n=== Timing comparison: unsalted MD5 vs. salted PBKDF2 (200,000 iterations) ===\n")
