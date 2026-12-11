@@ -4,21 +4,6 @@ strong_store.py
 The hardened version: passwords are stored as PBKDF2-HMAC-SHA256 with a
 unique random salt per user and a high iteration count.
 
-Why this is stronger, directly contrasted with weak_store.py:
-  - Unique salt per user: even if two users pick the same password, their
-    stored hashes are different. An attacker can no longer hash a wordlist
-    once and check it against the whole database -- they must redo the full
-    hashing work for every single user, individually.
-  - High iteration count (PBKDF2 "stretching"): each guess costs
-    ITERATIONS rounds of HMAC-SHA256 instead of one fast MD5 call. This is
-    deliberate -- it doesn't make a single login check noticeably slower
-    for a legitimate user (a fraction of a second), but it makes brute
-    force dramatically more expensive at scale, since the attacker pays
-    that same cost on every single guess, for every single user.
-
-This combination (salt + slow KDF) is the standard real-world fix for
-exactly the weakness demonstrated in weak_store.py.
-
 Storage format (data/users_strong.json):
     { "username": {"salt_hex": "...", "hash_hex": "..."}, ... }
 """

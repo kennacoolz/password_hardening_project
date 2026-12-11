@@ -1,22 +1,6 @@
 """
 weak_store.py
 
-The intentionally-insecure baseline: passwords are hashed with plain,
-unsalted MD5 before storage. This is realistic, not a strawman -- this is
-exactly how several real-world breaches happened (e.g. LinkedIn 2012 stored
-unsalted SHA-1; plenty of smaller sites have used unsalted MD5).
-
-Why this is weak:
-  - No salt: two users with the same password get the IDENTICAL hash. An
-    attacker can hash a wordlist ONCE and check it against every user in the
-    leaked database in O(1) per user, instead of re-hashing per user. This
-    is what rainbow tables exploit at scale.
-  - MD5 is cryptographically broken for collision resistance, but more
-    importantly here, it's also just FAST -- designed for speed, not for
-    slowing down brute force. Billions of guesses/second are feasible on
-    commodity hardware (even more on a GPU), which is the opposite of what
-    you want for password hashing specifically.
-
 Storage format (data/users_weak.json):
     { "username": "<hex md5 digest>", ... }
 """

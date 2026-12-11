@@ -1,11 +1,6 @@
 """
 compare_timing.py
 
-Runs both attacks back-to-back and prints a single side-by-side summary:
-how long it takes to crack the whole leaked database under each scheme,
-and the resulting speed ratio. This is the "measure the performance cost
-of the added security" artifact for your write-up/slides.
-
 Run (after setup_demo_users.py):
     python compare_timing.py
 """

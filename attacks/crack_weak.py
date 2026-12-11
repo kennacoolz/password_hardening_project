@@ -1,13 +1,6 @@
 """
 crack_weak.py -- dictionary attack against the WEAK (unsalted MD5) store.
 
-Demonstrates the real cost of having no salt: this script hashes the ENTIRE
-wordlist with MD5 exactly ONCE, builds a dictionary {hash: password}, and
-then checks every leaked user hash against that single precomputed table in
-O(1) per user. This is precisely what a rainbow table / precomputed hash
-table attack does, and it's only possible because there's no per-user salt
-to make each hash unique.
-
 Run (after setup_demo_users.py):
     python crack_weak.py
 """

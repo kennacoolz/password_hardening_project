@@ -2,15 +2,7 @@
 crack_strong.py -- the same dictionary attack against the STRONG (salted
 PBKDF2) store, for direct comparison against crack_weak.py.
 
-Because every user has a different random salt, the attacker CANNOT
-precompute one table and reuse it -- each user's salt must be mixed into
-the hash individually, so the full PBKDF2 computation (200,000 HMAC-SHA256
-rounds) has to be redone from scratch for every single guess, against every
-single user, with no shortcuts. That's the direct cost compare_timing.py
-measures against the weak version's near-instant precomputed lookup.
-
-Run (after setup_demo_users.py -- this will take noticeably longer than
-crack_weak.py on purpose):
+Run (after setup_demo_users.py) 
     python crack_strong.py
 """
 
